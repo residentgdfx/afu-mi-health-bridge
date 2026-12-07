@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          package="io.github.residentgdfx.afubridge" android:versionCode="1" android:versionName="0.1.0">
+  <uses-sdk android:minSdkVersion="34" android:targetSdkVersion="35"/>
+  <uses-permission android:name="android.permission.health.WRITE_WEIGHT"/>
+  <uses-permission android:name="android.permission.health.WRITE_BODY_FAT"/>
+  <queries>
+    <package android:name="com.mi.health"/>
+    <package android:name="com.xiaomi.wearable"/>
+    <package android:name="com.health.openscale"/>
+    <package android:name="com.health.openscale.oss"/>
+    <package android:name="com.health.openscale.beta"/>
+    <package android:name="com.health.openscale.debug"/>
+  </queries>
+  <application android:label="阿福体重桥" android:theme="@android:style/Theme.Material.Light.NoActionBar"
+      android:allowBackup="false" android:usesCleartextTraffic="false" android:supportsRtl="true">
+    <activity android:name=".MainActivity" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity>
+    <activity android:name=".PrivacyActivity" android:exported="false"/>
+    <activity-alias android:name=".ViewPermissionUsageActivity" android:exported="true"
+        android:targetActivity=".PrivacyActivity" android:permission="android.permission.START_VIEW_PERMISSION_USAGE">
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW_PERMISSION_USAGE"/>
+        <category android:name="android.intent.category.HEALTH_PERMISSIONS"/>
+      </intent-filter>
+    </activity-alias>
+  </application>
+</manifest>
